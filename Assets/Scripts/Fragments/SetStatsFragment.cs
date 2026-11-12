@@ -7,7 +7,7 @@ namespace InventorySystem
     [Serializable]
     public class SetStatsFragment : ItemFragment
     {
-        private List<StatRange> stats = new();
+        [SerializeField] private List<StatRange> stats = new();
 
         public override bool AddsState => true;
         public override void OnInstanceCreated(ItemInstance instance)
@@ -25,7 +25,7 @@ namespace InventorySystem
 
                 if (range.wholeNumbers)
                 {
-                    value = UnityEngine.Random.Range(Mathf.CeilToInt(low), Mathf.CeilToInt(high) + 1);
+                    value = UnityEngine.Random.Range(Mathf.CeilToInt(low), Mathf.FloorToInt(high) + 1);
                 }
                 else
                 {

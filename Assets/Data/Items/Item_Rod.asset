@@ -35,4 +35,9 @@ MonoBehaviour:
         canBeDropped: 1
     - rid: 7323169931370430659
       type: {class: SetStatsFragment, ns: InventorySystem, asm: Assembly-CSharp}
-      data: 
+      data:
+        stats:
+        - stat: {fileID: 11400000, guid: 60fc2e704711a9640bd82cd300ed5ceb, type: 2}
+          min: 5
+          max: 10
+          wholeNumbers: 1
