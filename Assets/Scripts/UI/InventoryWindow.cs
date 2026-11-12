@@ -44,6 +44,9 @@ namespace InventorySystem
 
             if (inventory != null)
                 inventory.OnInventoryChanged += Refresh;
+
+            if (equipment != null)
+                equipment.OnEquipmentChanged += Refresh;
         }
 
         private void OnDisable()
@@ -52,6 +55,9 @@ namespace InventorySystem
 
             if (inventory != null)
                 inventory.OnInventoryChanged -= Refresh;
+
+            if (equipment != null)
+                equipment.OnEquipmentChanged -= Refresh;
         }
 
         private void OnDestroy()
@@ -140,7 +146,12 @@ namespace InventorySystem
                 slots[i].gameObject.SetActive(inUse);
 
                 if (inUse)
-                    slots[i].SetEntry(i < entries.Count ? entries[i] : null);
+                {
+                    InventoryEntry entry = i < entries.Count ? entries[i] : null;
+
+                    slots[i].SetEntry(entry);
+                    slots[i].SetEquipped(entry != null && equipment != null && equipment.IsEquipped(entry));
+                }
             }
 
             UpdateDetails();

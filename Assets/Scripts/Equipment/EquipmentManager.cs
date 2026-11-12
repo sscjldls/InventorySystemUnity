@@ -30,12 +30,20 @@ namespace InventorySystem
 
         private void OnEnable()
         {
-            if (inventory != null) inventory.OnInventoryChanged += HandleInventoryChanged;
+            if (inventory != null)
+            {
+                inventory.OnInventoryChanged += HandleInventoryChanged;
+                inventory.AddDropBlocker(IsEquipped);
+            }
         }
 
         private void OnDisable()
         {
-            if (inventory != null) inventory.OnInventoryChanged -= HandleInventoryChanged;
+            if (inventory != null)
+            {
+                inventory.OnInventoryChanged -= HandleInventoryChanged;
+                inventory.RemoveDropBlocker(IsEquipped);
+            }
         }
 
 

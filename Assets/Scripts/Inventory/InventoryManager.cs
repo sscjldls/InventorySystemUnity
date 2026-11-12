@@ -15,6 +15,7 @@ namespace InventorySystem
         [SerializeField] private float dropHeight = 1f;
 
         private readonly List<InventoryEntry> entries = new();
+        private readonly List<Func<InventoryEntry, bool>> dropBlockers = new();
 
         public IReadOnlyList<InventoryEntry> Entries => entries;
         public event Action OnInventoryChanged;
@@ -65,20 +66,32 @@ namespace InventorySystem
             if (!IsValidIndex(index))
                 return false;
 
-            WorldRepresentationFragment worldRep = entries[index].Item.FindFragment<WorldRepresentationFragment>();
-            return worldRep != null && worldRep.CanBeDropped;
+            InventoryEntry entry = entries[index];
+
+            WorldRepresentationFragment worldRep = entry.Item.FindFragment<WorldRepresentationFragment>();
+
+            if (worldRep == null || !worldRep.CanBeDropped)
+                return false;
+
+            for (int i = 0; i < dropBlockers.Count; i++)
+            {
+                if (dropBlockers[i](entry))
+                    return false;
+            }
+
+            return true;
         }
 
         public bool DropItem(int index)
         {
+            if (!CanDropItem(index))
+                return false;
+
             if (pickupPrefab == null)
             {
                 Debug.LogWarning("InventoryManager: no Pickup Prefab assigned, cannot drop.", this);
                 return false;
             }
-
-            if (!CanDropItem(index))
-                return false;
 
             InventoryEntry entry = entries[index];
 
@@ -151,7 +164,7 @@ namespace InventorySystem
             int index = entries.IndexOf(entry);
 
             if (index < 0)
-                return true;
+                return false;
 
             entries.RemoveAt(index);
             OnInventoryChanged?.Invoke();
@@ -166,6 +179,17 @@ namespace InventorySystem
         public bool Contains(InventoryEntry entry)
         {
             return entry != null && entries.Contains(entry);
+        }
+
+        public void AddDropBlocker(Func<InventoryEntry, bool> blocker)
+        {
+            if (blocker != null && !dropBlockers.Contains(blocker))
+                dropBlockers.Add(blocker);
+        }
+
+        public void RemoveDropBlocker(Func<InventoryEntry, bool> blocker)
+        {
+            dropBlockers.Remove(blocker);
         }
 
 

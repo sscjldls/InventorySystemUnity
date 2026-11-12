@@ -19,6 +19,7 @@ MonoBehaviour:
   fragments:
   - rid: 5509626894582284353
   - rid: 5509626894582284354
+  - rid: 7323169931370430659
   references:
     version: 2
     RefIds:
@@ -32,3 +33,6 @@ MonoBehaviour:
       data:
         worldPrefab: {fileID: 1088592752262342589, guid: 6c01ee60d9e675045800d56800717d1f, type: 3}
         canBeDropped: 1
+    - rid: 7323169931370430659
+      type: {class: SetStatsFragment, ns: InventorySystem, asm: Assembly-CSharp}
+      data: 

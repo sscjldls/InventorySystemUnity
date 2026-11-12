@@ -17,6 +17,10 @@ namespace InventorySystem
         [SerializeField] private RarityPalette palette;
         [SerializeField, Range(0f, 1f)] private float rarityAlpha = .45f;
 
+        [Header("Equipped")]
+        [Tooltip("A child object shown while the item in this slot is equipped.")]
+        [SerializeField] private GameObject equippedOverlay;
+
         public event Action<InventorySlotUI, PointerEventData.InputButton> Clicked;
         public event Action<InventorySlotUI> HoverEntered;
         public event Action<InventorySlotUI> HoverExited;
@@ -77,6 +81,12 @@ namespace InventorySystem
         public void OnPointerExit(PointerEventData eventData)
         {
             HoverExited?.Invoke(this);
+        }
+
+        public void SetEquipped(bool equipped)
+        {
+            if (equippedOverlay != null)
+                equippedOverlay.SetActive(equipped && !IsEmpty);
         }
     }
 }
